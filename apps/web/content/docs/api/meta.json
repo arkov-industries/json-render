@@ -21,6 +21,7 @@
     "react-three-fiber",
     "spatial",
     "visualization",
+    "presentation",
     "directives",
     "codegen",
     "devtools",
