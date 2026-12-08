@@ -121,6 +121,8 @@ Reviewers also check that a new package:
 - Passes every URL from a spec through `sanitizeUrl` from `@json-render/core` before rendering it. See [Security](https://json-render.dev/docs/renderers#security).
 - Renders the component its name describes. A simplified stand-in says so in its name and description.
 
+`tests/conventions` checks the first three for every public package when you run `pnpm test`. Props listed in `tests/conventions/unbounded-size-props.json` predate the limit check; when you add a limit to one, remove it from that file.
+
 ## Releases
 
 Releases are handled by maintainers in a single pull request. The repository does not use Changesets. Every public `@json-render/*` package uses the version in `packages/core/package.json`.
