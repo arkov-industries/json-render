@@ -2203,9 +2203,9 @@
       "title": "Catalog",
       "metadataTitle": "Catalog | json-render",
       "prefix": "import { pageMetadata } from \"@/lib/page-metadata\";\nexport const metadata = pageMetadata(\"docs/catalog\");\n\n# Catalog\n",
-      "sourceSha256": "e91bfd64d853e03c5c352257473ea3e1640be259d879bebee21867e32722caae",
-      "bodySha256": "4c41c614ed69e10f0c1d2893960a341b650129c5d9b108461db0aa847940de35",
-      "markdownSha256": "3ba983e34e99ecc1b2f5a4b076f37a5d0016094cd6b3bb8777fc9952a33d7d4c",
+      "sourceSha256": "ca4ecddbcd327f9c15e49e27ec7b8673b4c9800f3cb5c962f911c732276bc490",
+      "bodySha256": "6c7b6693209ce491f5b116710250416fe785e669b787fefa0828de4ed238842e",
+      "markdownSha256": "644d3c9e666fdd075dc740013427236f3afe3f5d8dd0d6d63ecf1a532ac54ac0",
       "headings": [
         {
           "title": "What is a Catalog?",
@@ -2218,6 +2218,10 @@
         {
           "title": "Component Definition",
           "id": "component-definition"
+        },
+        {
+          "title": "Designing Props for Generated Specs",
+          "id": "designing-props-for-generated-specs"
         },
         {
           "title": "Generating AI Prompts",
