@@ -95,6 +95,10 @@ export const docsNavigation: NavSection[] = [
         href: "/docs/api/react-three-fiber",
       },
       { title: "@json-render/spatial", href: "/docs/api/spatial" },
+      {
+        title: "@json-render/visualization",
+        href: "/docs/api/visualization",
+      },
       { title: "@json-render/directives", href: "/docs/api/directives" },
       { title: "@json-render/codegen", href: "/docs/api/codegen" },
       { title: "@json-render/devtools", href: "/docs/api/devtools" },
