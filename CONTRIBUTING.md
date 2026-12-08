@@ -120,6 +120,8 @@ Reviewers also check that a new package:
 - Sets an upper limit on numeric props that size or repeat output, such as `z.number().max(500)` for a width. Specs often come from a model, and the limit stops a malformed spec from requesting an unbounded layout. See [Designing Props for Generated Specs](https://json-render.dev/docs/catalog#designing-props-for-generated-specs).
 - Renders the component its name describes. A simplified stand-in says so in its name and description.
 
+`tests/conventions` checks the first three for every public package when you run `pnpm test`. Props listed in `tests/conventions/unbounded-size-props.json` predate the limit check; when you add a limit to one, remove it from that file.
+
 ## Releases
 
 Releases are handled by maintainers in a single pull request. The repository does not use Changesets. Every public `@json-render/*` package uses the version in `packages/core/package.json`.
