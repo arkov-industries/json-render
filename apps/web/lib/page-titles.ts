@@ -72,6 +72,7 @@ export const PAGE_TITLES: Record<string, string> = {
   "docs/api/jotai": "@json-render/jotai API",
   "docs/api/react-three-fiber": "@json-render/react-three-fiber API",
   "docs/api/spatial": "@json-render/spatial API",
+  "docs/api/visualization": "@json-render/visualization API",
   "docs/api/xstate": "@json-render/xstate API",
   "docs/api/ink": "@json-render/ink API",
   "docs/api/tui": "@json-render/tui API",

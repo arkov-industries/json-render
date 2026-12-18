@@ -36,6 +36,7 @@ Each renderer turns a spec constrained to a catalog into output for one platform
 | `@json-render/shadcn-svelte` | 36 prebuilt shadcn-svelte components (Svelte 5 + Tailwind CSS) |
 | `@json-render/react-three-fiber` | React Three Fiber renderer for 3D scenes, including Gaussian splatting |
 | `@json-render/spatial` | Pannable, zoomable views that place catalog components at world coordinates |
+| `@json-render/visualization` | Graphs with labelled edges and timelines whose nodes hold catalog components |
 | `@json-render/react-native` | React Native renderer with standard mobile components |
 | `@json-render/next` | Next.js renderer for full apps with routes, layouts, SSR, and metadata |
 | `@json-render/tanstack-start` | TanStack Start renderer for full apps with routes, layouts, SSR, and head metadata |
