@@ -16,7 +16,10 @@ export default defineConfig({
     }),
     solid({
       // Only transform files in the solid package to avoid interfering with React JSX
-      include: ["packages/solid/**/*.{ts,tsx}"],
+      include: [
+        "packages/solid/**/*.{ts,tsx}",
+        "packages/devtools-solid/**/*.{ts,tsx}",
+      ],
     }),
   ],
   resolve: {
@@ -45,6 +48,7 @@ export default defineConfig({
       "packages/**/*.test.tsx",
       "apps/web/lib/jev/**/*.test.ts",
       "apps/web/lib/use-playground-stream.test.ts",
+      "tests/conventions/**/*.test.ts",
     ],
     server: {
       deps: {

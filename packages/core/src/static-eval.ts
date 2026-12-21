@@ -17,6 +17,8 @@ import type {
 } from "./types";
 import {
   getByPath,
+  isPlainRecord,
+  parseRepeatConfig,
   resolveRepeatItemStatePath,
   resolveRepeatStatePath,
 } from "./types";
@@ -131,6 +133,28 @@ export type StaticEvalResult =
     }
   | { readonly status: "fatal"; readonly issue: StaticEvalIssue };
 
+/** Stable element identity handed to server components. */
+export interface ServerElementInfo {
+  readonly key: string;
+  readonly type: string;
+  readonly repeatIndex?: number;
+}
+
+/** Props and element identity passed to a server component renderer. */
+export interface ServerComponentProps<P = Record<string, unknown>> {
+  props: P;
+  element: ServerElementInfo;
+}
+
+/** Build server element info, omitting `repeatIndex` when the node is not repeated. */
+export function toServerElementInfo(
+  node: Extract<ResolvedNode, { status: "render" }>,
+): ServerElementInfo {
+  return node.repeatIndex === undefined
+    ? { key: node.elementKey, type: node.type }
+    : { key: node.elementKey, type: node.type, repeatIndex: node.repeatIndex };
+}
+
 class FatalLimitError extends Error {}
 
 const MAX_EXPR_DEPTH = 64;
@@ -172,14 +196,6 @@ interface ElementStructure {
 }
 
 const VALID_STRUCTURE: ElementStructure = { ok: true };
-
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    return false;
-  }
-  const proto = Object.getPrototypeOf(value);
-  return proto === Object.prototype || proto === null;
-}
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((x) => typeof x === "string");
@@ -297,20 +313,11 @@ function validateStructure(env: EvalEnv, element: UIElement): ElementStructure {
       chargeReferences(env, keys);
     }
   }
-  const repeat = element.repeat;
-  if (
-    repeat !== undefined &&
-    (!isPlainRecord(repeat) ||
-      (typeof repeat.statePath !== "string" &&
-        !(
-          isPlainRecord(repeat.statePath) &&
-          typeof repeat.statePath.$item === "string"
-        )) ||
-      (repeat.key !== undefined && typeof repeat.key !== "string"))
-  ) {
+  const repeat = parseRepeatConfig(element.repeat);
+  if (repeat.status === "invalid") {
     return { ok: false, code: "invalid_repeat", message: "Invalid repeat" };
   }
-  if (repeat !== undefined) {
+  if (repeat.status === "valid") {
     // The repeat path and key are spec strings that are read for every item, so
     // they are charged once alongside the element's other references.
     chargeText(
@@ -319,7 +326,7 @@ function validateStructure(env: EvalEnv, element: UIElement): ElementStructure {
         ? repeat.statePath.length
         : repeat.statePath.$item.length,
     );
-    if (typeof repeat.key === "string") chargeText(env, repeat.key.length);
+    if (repeat.key !== undefined) chargeText(env, repeat.key.length);
   }
   return VALID_STRUCTURE;
 }

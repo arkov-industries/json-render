@@ -74,6 +74,16 @@ export {
 export type { StoreAdapterConfig } from "./state-store";
 export { createStateStore } from "./state-store";
 
+// JSON Pointer codec
+export {
+  appendPointerSegment,
+  escapePointerToken,
+  formatJsonPointer,
+  parseArrayIndex,
+  parseJsonPointer,
+  unescapePointerToken,
+} from "./pointer";
+
 // Visibility
 export type { VisibilityContext } from "./visibility";
 
@@ -124,9 +134,15 @@ export type {
   StaticEvalOptions,
   ResolvedNode,
   StaticEvalResult,
+  ServerElementInfo,
+  ServerComponentProps,
 } from "./static-eval";
 
-export { StaticEvalError, evaluateStaticSpec } from "./static-eval";
+export {
+  StaticEvalError,
+  evaluateStaticSpec,
+  toServerElementInfo,
+} from "./static-eval";
 
 // Custom Directives
 export type { DirectiveDefinition, DirectiveRegistry } from "./directives";
@@ -292,4 +308,9 @@ export type { Experimental_EvaluatorOptions } from "./experimental-evaluator";
 
 // URL safety
 export type { UrlSanitizeOptions } from "./url";
-export { SAFE_URL_SCHEMES, sanitizeUrl, isSafeUrl } from "./url";
+export {
+  SAFE_URL_SCHEMES,
+  sanitizeUrl,
+  isSafeUrl,
+  sanitizeTerminalUrl,
+} from "./url";
